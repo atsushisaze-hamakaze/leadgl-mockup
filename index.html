@@ -1077,5 +1077,103 @@ body {
   <div class="footer-copy">&copy; 株式会社LeadGL. All rights reserved.</div>
 </footer>
 
+<!-- Feedback Comment System -->
+<style>
+.fb-btn{position:absolute;top:12px;right:12px;z-index:100;background:#ff6b35;color:#fff;border:none;border-radius:20px;padding:6px 14px;font-size:13px;cursor:pointer;opacity:0.7;transition:opacity .2s;font-family:sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.fb-btn:hover{opacity:1}
+.fb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9998;justify-content:center;align-items:center}
+.fb-overlay.active{display:flex}
+.fb-modal{background:#fff;border-radius:12px;padding:28px;width:420px;max-width:92vw;box-shadow:0 8px 32px rgba(0,0,0,.2);font-family:'Noto Sans JP',sans-serif}
+.fb-modal h3{margin:0 0 4px;font-size:17px;color:#1a2a4a}
+.fb-modal .fb-section-name{font-size:13px;color:#ff6b35;margin-bottom:16px}
+.fb-modal label{display:block;font-size:13px;color:#555;margin-bottom:4px;margin-top:12px}
+.fb-modal input,.fb-modal textarea{width:100%;padding:8px 10px;border:1px solid #ccc;border-radius:6px;font-size:14px;font-family:inherit;box-sizing:border-box}
+.fb-modal textarea{height:100px;resize:vertical}
+.fb-modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.fb-modal-btns button{padding:8px 20px;border-radius:6px;font-size:14px;cursor:pointer;border:none;font-family:inherit}
+.fb-cancel{background:#e0e0e0;color:#333}
+.fb-submit{background:#ff6b35;color:#fff}
+.fb-submit:disabled{opacity:.5;cursor:not-allowed}
+.fb-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a2a4a;color:#fff;padding:12px 24px;border-radius:8px;font-size:14px;z-index:9999;display:none;font-family:sans-serif}
+section{position:relative}
+</style>
+
+<div class="fb-overlay" id="fbOverlay">
+  <div class="fb-modal">
+    <h3>コメントを送信</h3>
+    <div class="fb-section-name" id="fbSectionName"></div>
+    <label>お名前</label>
+    <input type="text" id="fbName" placeholder="例：田中太郎">
+    <label>コメント</label>
+    <textarea id="fbComment" placeholder="このセクションへのご意見・ご要望を入力してください"></textarea>
+    <div class="fb-modal-btns">
+      <button class="fb-cancel" onclick="closeFb()">キャンセル</button>
+      <button class="fb-submit" id="fbSubmitBtn" onclick="submitFb()">送信</button>
+    </div>
+  </div>
+</div>
+<div class="fb-toast" id="fbToast">コメントを送信しました！</div>
+
+<script>
+(function(){
+  var GAS_URL='https://script.google.com/macros/s/AKfycbw-xRNJFj_5nLuQ4K8VLTG30BN3LFnkeMJIRf1kiq1_gQzciwSIdH-k7CLALqIEWslQ/exec';
+  var sectionMap={
+    'hero':'ファーストビュー',
+    'pain-section':'課題提起',
+    'aruaru-section':'あるあるシーン',
+    'why-section':'なぜ英会話では不十分か',
+    'program-section':'プログラム3つの力',
+    'workshop-section':'ワークショップ内容',
+    'cycle-section':'学習サイクル',
+    'evidence-section':'実施概要',
+    'mid-cta':'中間CTA',
+    'outcomes-section':'成果・変化',
+    'pricing-section':'料金',
+    'testimonials-section':'受講者の声',
+    'cases-section':'導入事例',
+    'instructor-section':'講師紹介',
+    'steps-section':'導入ステップ',
+    'final-cta':'最終CTA'
+  };
+  var currentSection='';
+  document.querySelectorAll('section').forEach(function(sec){
+    var cls=sec.className.replace('section ','').replace('section','').trim();
+    var name=sectionMap[cls]||cls;
+    if(!name)return;
+    var btn=document.createElement('button');
+    btn.className='fb-btn';
+    btn.textContent='💬 コメント';
+    btn.onclick=function(){openFb(name)};
+    sec.appendChild(btn);
+  });
+  window.openFb=function(name){
+    currentSection=name;
+    document.getElementById('fbSectionName').textContent='セクション: '+name;
+    document.getElementById('fbOverlay').classList.add('active');
+  };
+  window.closeFb=function(){
+    document.getElementById('fbOverlay').classList.remove('active');
+    document.getElementById('fbComment').value='';
+  };
+  window.submitFb=function(){
+    var n=document.getElementById('fbName').value.trim()||'匿名';
+    var c=document.getElementById('fbComment').value.trim();
+    if(!c){alert('コメントを入力してください');return;}
+    var btn=document.getElementById('fbSubmitBtn');
+    btn.disabled=true;btn.textContent='送信中...';
+    fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({section:currentSection,name:n,comment:c})})
+    .then(function(){
+      btn.disabled=false;btn.textContent='送信';
+      closeFb();
+      var t=document.getElementById('fbToast');t.style.display='block';
+      setTimeout(function(){t.style.display='none'},3000);
+    }).catch(function(){
+      btn.disabled=false;btn.textContent='送信';
+      alert('送信に失敗しました。もう一度お試しください。');
+    });
+  };
+})();
+</script>
+
 </body>
 </html>
