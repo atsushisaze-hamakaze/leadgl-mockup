@@ -4,6 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>企業向けコース – 株式会社LeadGL</title>
+<script>
+(function(){
+  var k='leadgl_auth';
+  var h='a]R3v!ew2026';
+  if(sessionStorage.getItem(k)===h) return;
+  var p=prompt('パスワードを入力してください');
+  if(p===null||p!=='review2026'){
+    document.documentElement.innerHTML='<body style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;color:#666"><h2>アクセスが拒否されました</h2></body>';
+    return;
+  }
+  sessionStorage.setItem(k,h);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
