@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企業向けコース – 株式会社LeadGL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #102087;
+  --navy-dark: #0b1660;
+  --navy-light: #313282;
+  --green: #3C7048;
+  --green-light: #e8f2eb;
+  --red: #9D001C;
+  --red-light: #fef0f2;
+  --white: #ffffff;
+  --gray-50: #fbfbfb;
+  --gray-100: #eeeeee;
+  --gray-200: #e0e0e0;
+  --gray-400: #999999;
+  --gray-600: #696969;
+  --gray-800: #333333;
+  --text: #333333;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  color: var(--text);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== HEADER ========== */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-100);
+  padding: 0 40px; height: 80px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo-img { height: 56px; }
+.header-nav { display: flex; gap: 28px; align-items: center; }
+.header-nav a { color: var(--gray-800); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; border-bottom: 2px solid transparent; padding-bottom: 2px; }
+.header-nav a:hover { color: var(--navy); }
+.header-nav a.active { color: var(--navy); border-bottom-color: var(--navy); }
+.header-cta-link { background: var(--navy)!important; color: var(--white)!important; padding: 10px 24px!important; border-radius: 4px; font-weight: 600!important; border-bottom: none!important; }
+.header-cta-link:hover { background: var(--navy-dark)!important; }
+
+/* ========== HERO ========== */
+.hero {
+  background: linear-gradient(135deg, rgba(16,32,135,0.92) 0%, rgba(49,50,130,0.88) 100%), url('https://kenz-design.work/leadgl/wp-content/uploads/2026/04/header-about.jpg') center/cover no-repeat;
+  padding: 160px 40px 100px;
+  position: relative; overflow: hidden;
+}
+.hero::after {
+  content: ''; position: absolute; top: -30%; right: -15%;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(60,112,72,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+.hero-label {
+  display: inline-block; background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.9);
+  font-size: 13px; font-weight: 600; padding: 6px 18px; border-radius: 2px;
+  margin-bottom: 28px; letter-spacing: 2px; text-transform: uppercase;
+  font-family: 'Inter', sans-serif;
+}
+.hero h1 { font-size: 40px; font-weight: 900; color: var(--white); line-height: 1.6; margin-bottom: 24px; }
+.hero h1 em { font-style: normal; color: #7cb5ff; }
+.hero-sub { font-size: 17px; color: rgba(255,255,255,0.75); line-height: 1.9; margin-bottom: 16px; max-width: 720px; }
+.hero-program-name {
+  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.35);
+  letter-spacing: 3px; text-transform: uppercase; margin-bottom: 36px;
+}
+.hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--green); color: var(--white);
+  padding: 16px 36px; border-radius: 4px; font-size: 16px; font-weight: 700;
+  text-decoration: none; transition: all 0.2s; border: none; cursor: pointer;
+}
+.btn-primary:hover { background: #2f5a3a; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(60,112,72,0.3); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--white);
+  padding: 16px 36px; border-radius: 4px; font-size: 16px; font-weight: 600;
+  text-decoration: none; border: 1px solid rgba(255,255,255,0.3); transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,0.05); }
+
+/* ========== SECTION COMMON ========== */
+.section { padding: 100px 40px; }
+.section-inner { max-width: 1080px; margin: 0 auto; }
+.section-label { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; color: var(--green); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
+.section-title { font-size: 30px; font-weight: 900; color: var(--navy); line-height: 1.6; margin-bottom: 20px; }
+.section-desc { font-size: 15px; color: var(--gray-600); line-height: 1.9; margin-bottom: 48px; max-width: 700px; }
+
+/* ========== PAIN POINTS ========== */
+.pain-section { background: var(--gray-50); }
+.pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px; }
+.pain-card { background: var(--white); border-radius: 8px; padding: 36px 28px; border: 1px solid var(--gray-200); transition: all 0.2s; }
+.pain-card:hover { border-color: var(--navy); box-shadow: 0 4px 20px rgba(16,32,135,0.06); }
+.pain-card-icon { font-size: 36px; margin-bottom: 16px; line-height: 1; }
+.pain-card-label { font-size: 12px; font-weight: 600; color: var(--navy); background: #eef0fa; display: inline-block; padding: 4px 12px; border-radius: 3px; margin-bottom: 16px; }
+.pain-card h3 { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 16px; line-height: 1.6; }
+.pain-card ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.pain-card li { font-size: 14px; color: var(--gray-600); line-height: 1.7; padding-left: 18px; position: relative; }
+.pain-card li::before { content: ''; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; background: var(--navy); border-radius: 50%; }
+.pain-bottom { text-align: center; padding: 36px; background: var(--navy); border-radius: 8px; color: var(--white); }
+.pain-bottom p { font-size: 19px; font-weight: 700; line-height: 1.8; }
+.pain-bottom em { font-style: normal; color: #7cb5ff; }
+
+/* ========== ARUARU ========== */
+.aruaru-section { background: var(--white); }
+.aruaru-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.aruaru-icon { font-size: 24px; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+.aruaru-item { display: flex; align-items: flex-start; gap: 14px; padding: 22px; background: var(--gray-50); border-radius: 6px; border-left: 3px solid var(--navy); }
+.aruaru-text { font-size: 15px; font-weight: 600; color: var(--navy); line-height: 1.6; }
+.aruaru-text small { display: block; font-size: 13px; color: var(--gray-400); font-weight: 400; margin-top: 4px; }
+
+/* ========== WHY ========== */
+.why-section { background: var(--gray-50); }
+.why-equation {
+  display: flex; align-items: center; justify-content: center; gap: 24px;
+  padding: 40px; margin-bottom: 48px;
+  background: var(--white); border-radius: 8px; border: 1px solid var(--gray-200);
+}
+.eq-box { text-align: center; padding: 20px 32px; }
+.eq-box .eq-label { font-size: 13px; color: var(--gray-400); margin-bottom: 8px; }
+.eq-box .eq-value { font-size: 20px; font-weight: 700; color: var(--navy); }
+.eq-symbol { font-size: 32px; font-weight: 700; color: var(--red); }
+.eq-box.wrong .eq-value { color: var(--gray-400); text-decoration: line-through; }
+.eq-box.right .eq-value { color: var(--green); }
+
+.four-caps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 48px; }
+.cap-card { text-align: center; padding: 28px 16px; background: var(--white); border-radius: 8px; border: 1px solid var(--gray-200); }
+.cap-icon { font-size: 32px; margin-bottom: 8px; line-height: 1; }
+.cap-num { font-family: 'Inter', sans-serif; font-size: 32px; font-weight: 800; color: var(--navy); opacity: 0.15; margin-bottom: 8px; }
+.cap-card h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 8px; line-height: 1.5; }
+.cap-card p { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+
+.comparison-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+.comparison-table thead th { padding: 18px 22px; font-size: 14px; font-weight: 700; text-align: left; }
+.comparison-table thead th:first-child { background: var(--gray-100); color: var(--gray-600); width: 24%; }
+.comparison-table thead th:nth-child(2) { background: var(--gray-200); color: var(--gray-600); }
+.comparison-table thead th:last-child { background: var(--navy); color: var(--white); }
+.comparison-table tbody td { padding: 14px 22px; font-size: 14px; border-bottom: 1px solid var(--gray-100); vertical-align: top; line-height: 1.7; }
+.comparison-table tbody td:first-child { font-weight: 600; color: var(--navy); background: var(--white); }
+.comparison-table tbody td:nth-child(2) { background: var(--white); color: var(--gray-600); }
+.comparison-table tbody td:last-child { background: #f8f9ff; color: var(--navy); font-weight: 500; }
+.comparison-table tbody tr:last-child td { border-bottom: none; }
+.check { color: var(--green); font-weight: 700; }
+.cross { color: var(--gray-400); }
+
+/* ========== PROGRAM CONTENT ========== */
+.program-section { background: var(--white); }
+.program-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
+.pillar-card { border-radius: 8px; padding: 32px 24px; border: 1px solid var(--gray-200); background: var(--gray-50); position: relative; overflow: hidden; }
+.pillar-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.pillar-card:nth-child(1)::before { background: var(--navy); }
+.pillar-card:nth-child(2)::before { background: var(--green); }
+.pillar-card:nth-child(3)::before { background: var(--red); }
+.pillar-icon { font-size: 36px; margin-bottom: 12px; line-height: 1; }
+.pillar-en { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.pillar-card:nth-child(1) .pillar-en { color: var(--navy); }
+.pillar-card:nth-child(2) .pillar-en { color: var(--green); }
+.pillar-card:nth-child(3) .pillar-en { color: var(--red); }
+.pillar-card h3 { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 12px; line-height: 1.5; }
+.pillar-card p { font-size: 14px; color: var(--gray-600); line-height: 1.7; margin-bottom: 16px; }
+.pillar-outcomes { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.pillar-outcomes li { font-size: 13px; color: var(--gray-600); padding-left: 16px; position: relative; line-height: 1.6; }
+.pillar-outcomes li::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 1px; }
+.pillar-card:nth-child(1) .pillar-outcomes li::before { background: var(--navy); }
+.pillar-card:nth-child(2) .pillar-outcomes li::before { background: var(--green); }
+.pillar-card:nth-child(3) .pillar-outcomes li::before { background: var(--red); }
+
+.extra-skills { background: var(--white); border-radius: 8px; padding: 28px; border: 1px solid var(--gray-200); }
+.extra-skills h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 16px; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.skill-tag { font-size: 13px; padding: 6px 16px; background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 4px; color: var(--gray-600); }
+
+/* ========== WORKSHOP ========== */
+.workshop-section { background: var(--gray-50); }
+.ws-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 40px; }
+.ws-card { background: var(--white); border-radius: 8px; padding: 28px; border: 1px solid var(--gray-200); }
+.ws-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.ws-card-num { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; color: var(--white); background: var(--navy); padding: 3px 10px; border-radius: 3px; }
+.ws-card-title { font-size: 15px; font-weight: 700; color: var(--navy); }
+.ws-card ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.ws-card li { font-size: 13px; color: var(--gray-600); line-height: 1.6; padding-left: 14px; position: relative; }
+.ws-card li::before { content: ''; position: absolute; left: 0; top: 7px; width: 4px; height: 4px; background: var(--green); border-radius: 50%; }
+
+/* ========== CYCLE ========== */
+.cycle-section { background: var(--white); }
+.cycle-visual { display: flex; gap: 0; margin-bottom: 48px; align-items: stretch; }
+.cycle-step { flex: 1; padding: 32px 24px; position: relative; background: var(--gray-50); border: 1px solid var(--gray-200); }
+.cycle-step:first-child { border-radius: 8px 0 0 8px; }
+.cycle-step:last-child { border-radius: 0 8px 8px 0; }
+.cycle-step:not(:last-child)::after { content: ''; position: absolute; right: -11px; top: 50%; width: 22px; height: 22px; background: var(--gray-50); border-right: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); transform: translateY(-50%) rotate(-45deg); z-index: 1; }
+.cycle-icon { font-size: 32px; margin-bottom: 8px; line-height: 1; }
+.cycle-num { font-family: 'Inter', sans-serif; font-size: 32px; font-weight: 700; color: var(--navy); opacity: 0.15; margin-bottom: 6px; }
+.cycle-step h3 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.cycle-step p { font-size: 14px; color: var(--gray-600); line-height: 1.7; }
+.cycle-repeat {
+  text-align: center; margin-top: 24px; padding: 20px;
+  background: var(--navy); border-radius: 8px; color: var(--white);
+  font-size: 15px; font-weight: 600;
+}
+.cycle-repeat em { font-style: normal; color: #7cb5ff; }
+
+/* ========== EVIDENCE ========== */
+.evidence-section { background: var(--navy); color: var(--white); }
+.evidence-section .section-label { color: rgba(255,255,255,0.5); }
+.evidence-section .section-title { color: var(--white); }
+.evidence-section .section-desc { color: rgba(255,255,255,0.6); }
+.ev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 32px; }
+.ev-card { background: rgba(255,255,255,0.06); border-radius: 8px; padding: 24px; border: 1px solid rgba(255,255,255,0.1); }
+.ev-icon { font-size: 28px; margin-bottom: 12px; line-height: 1; }
+.ev-card h4 { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; color: #7cb5ff; margin-bottom: 10px; }
+.ev-card p { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.7; }
+.ev-bottom { text-align: center; padding: 28px; background: rgba(255,255,255,0.04); border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); }
+.ev-bottom p { font-size: 15px; color: rgba(255,255,255,0.7); line-height: 1.8; }
+.ev-bottom strong { color: var(--white); }
+
+/* ========== EXPECTED OUTCOMES ========== */
+.outcomes-section { background: var(--gray-50); }
+.outcomes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 40px; }
+.outcome-item { text-align: center; padding: 28px 16px; background: var(--white); border-radius: 8px; border: 1px solid var(--gray-200); }
+.outcome-icon { font-size: 28px; margin-bottom: 8px; line-height: 1; }
+.outcome-item h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; line-height: 1.5; }
+.outcome-item p { font-size: 12px; color: var(--gray-400); }
+.investment-box {
+  background: var(--white); border-radius: 8px; padding: 48px 40px;
+  border: 2px solid var(--navy); text-align: center;
+}
+.investment-box h3 { font-size: 22px; font-weight: 900; color: var(--navy); margin-bottom: 16px; }
+.investment-box .investment-sub { font-size: 15px; color: var(--gray-600); line-height: 1.8; margin-bottom: 32px; }
+.impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: left; margin-bottom: 24px; }
+.impact-item { padding: 24px; background: var(--gray-50); border-radius: 8px; border-left: 3px solid var(--green); }
+.impact-item .impact-icon { font-size: 24px; margin-bottom: 8px; }
+.impact-item h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; line-height: 1.5; }
+.impact-item p { font-size: 13px; color: var(--gray-600); line-height: 1.7; }
+.impact-bottom { font-size: 14px; color: var(--gray-600); line-height: 1.8; padding-top: 16px; border-top: 1px solid var(--gray-200); }
+.impact-bottom strong { color: var(--navy); }
+@media (max-width: 768px) { .impact-grid { grid-template-columns: 1fr; } }
+
+/* ========== PRICING (Consultation) ========== */
+.pricing-section { background: var(--white); }
+.pricing-card {
+  max-width: 700px; margin: 0 auto;
+  background: var(--gray-50); border-radius: 8px; padding: 48px;
+  border: 1px solid var(--gray-200); text-align: center;
+}
+.pricing-card h3 { font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 16px; }
+.pricing-card p { font-size: 15px; color: var(--gray-600); line-height: 1.8; margin-bottom: 12px; }
+.pricing-card .note { font-size: 13px; color: var(--gray-400); margin-bottom: 28px; }
+.pricing-card .btn-primary { font-size: 16px; }
+
+/* ========== TESTIMONIALS ========== */
+.testimonials-section { background: var(--gray-50); }
+.testimonials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.testimonial { background: var(--white); border-radius: 8px; padding: 28px; border: 1px solid var(--gray-200); }
+.testimonial-quote { font-size: 14px; color: var(--gray-800); line-height: 1.9; margin-bottom: 16px; font-style: italic; padding-left: 18px; border-left: 3px solid var(--navy); }
+.testimonial-author { display: flex; align-items: center; gap: 10px; }
+.testimonial-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; font-size: 14px; }
+.testimonial-name { font-size: 13px; font-weight: 700; color: var(--navy); }
+.testimonial-role { font-size: 11px; color: var(--gray-400); }
+
+/* ========== CASE STUDIES ========== */
+.cases-section { background: var(--white); }
+.case-card { background: var(--gray-50); border-radius: 8px; padding: 36px; border: 1px solid var(--gray-200); margin-bottom: 24px; }
+.case-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.case-industry { font-size: 12px; font-weight: 600; color: var(--white); padding: 4px 14px; border-radius: 3px; }
+.case-industry.foreign { background: var(--navy); }
+.case-industry.domestic { background: var(--green); }
+.case-industry.large { background: var(--red); }
+.case-company { font-size: 17px; font-weight: 700; color: var(--navy); }
+.case-meta { font-size: 13px; color: var(--gray-400); }
+.case-body { display: grid; grid-template-columns: 1fr 40px 1fr; gap: 20px; align-items: start; }
+.case-before, .case-after { padding: 20px; border-radius: 6px; }
+.case-before { background: var(--white); border: 1px solid var(--gray-200); }
+.case-after { background: #f0f4ff; border: 1px solid #d0d8f0; }
+.case-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; font-family: 'Inter', sans-serif; }
+.case-before .case-label { color: var(--gray-400); }
+.case-after .case-label { color: var(--navy); }
+.case-before p, .case-after p { font-size: 14px; line-height: 1.8; color: var(--gray-600); }
+.case-after p { color: var(--navy); font-weight: 500; }
+.case-arrow { display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--navy); padding-top: 20px; }
+@media (max-width: 768px) {
+  .case-body { grid-template-columns: 1fr; gap: 8px; }
+  .case-arrow { transform: rotate(90deg); padding-top: 0; }
+}
+
+/* ========== INSTRUCTOR ========== */
+.instructor-section { background: var(--white); }
+.instructor-card { display: grid; grid-template-columns: 260px 1fr; gap: 40px; background: var(--gray-50); border-radius: 8px; padding: 40px; border: 1px solid var(--gray-200); align-items: start; }
+.instructor-photo { width: 260px; height: 320px; border-radius: 8px; overflow: hidden; }
+.instructor-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.instructor-info h3 { font-size: 13px; font-weight: 600; color: var(--green); margin-bottom: 6px; }
+.instructor-info h2 { font-size: 26px; font-weight: 900; color: var(--navy); margin-bottom: 4px; }
+.instructor-info .name-en { font-family: 'Inter', sans-serif; font-size: 13px; color: var(--gray-400); margin-bottom: 16px; }
+.instructor-info p { font-size: 14px; color: var(--gray-600); line-height: 1.9; margin-bottom: 16px; }
+.instructor-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge { display: inline-block; padding: 5px 12px; background: var(--white); border: 1px solid var(--gray-200); border-radius: 4px; font-size: 12px; font-weight: 500; color: var(--navy); }
+
+/* ========== STEPS ========== */
+.steps-section { background: var(--gray-50); }
+.steps-timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+.steps-timeline::before { content: ''; position: absolute; top: 28px; left: 60px; right: 60px; height: 2px; background: var(--gray-200); }
+.step { text-align: center; position: relative; padding: 0 14px; }
+.step-num { width: 56px; height: 56px; border-radius: 50%; background: var(--navy); color: var(--white); display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 700; margin: 0 auto 14px; position: relative; z-index: 1; }
+.step-icon { font-size: 22px; margin-bottom: 6px; line-height: 1; }
+.step h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+.step p { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+
+/* ========== MID CTA ========== */
+.mid-cta { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); padding: 56px 40px; text-align: center; }
+.mid-cta h2 { font-size: 24px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+.mid-cta p { font-size: 15px; color: rgba(255,255,255,0.7); margin-bottom: 24px; }
+
+/* ========== FINAL CTA ========== */
+.final-cta { background: linear-gradient(135deg, rgba(16,32,135,0.93) 0%, rgba(49,50,130,0.9) 100%), url('https://kenz-design.work/leadgl/wp-content/uploads/2026/04/ft3.png') center/cover no-repeat; padding: 100px 40px; text-align: center; position: relative; overflow: hidden; }
+.final-cta::before { content: ''; position: absolute; bottom: -40%; left: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(60,112,72,0.1) 0%, transparent 70%); border-radius: 50%; }
+.final-cta-inner { max-width: 680px; margin: 0 auto; position: relative; z-index: 1; }
+.final-cta h2 { font-size: 28px; font-weight: 900; color: var(--white); margin-bottom: 16px; line-height: 1.6; }
+.final-cta p { font-size: 15px; color: rgba(255,255,255,0.7); margin-bottom: 32px; line-height: 1.8; }
+.final-cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+/* ========== FOOTER ========== */
+.site-footer { background: var(--navy-dark); padding: 40px 40px 20px; }
+.footer-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; }
+.footer-logo-img { height: 40px; filter: brightness(0) invert(1); }
+.footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.footer-links a { font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; }
+.footer-links a:hover { color: rgba(255,255,255,0.8); }
+.footer-copy { text-align: center; font-size: 11px; color: rgba(255,255,255,0.25); border-top: 1px solid rgba(255,255,255,0.06); padding-top: 20px; max-width: 1080px; margin: 0 auto; }
+
+/* ========== FLOATING CTA (right side) ========== */
+.floating-cta {
+  position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 90;
+  writing-mode: vertical-rl;
+  background: var(--navy); color: var(--white);
+  padding: 20px 12px; font-size: 14px; font-weight: 700;
+  text-decoration: none; border-radius: 6px 0 0 6px;
+  letter-spacing: 2px; transition: all 0.2s;
+}
+.floating-cta:hover { background: var(--navy-dark); padding-right: 16px; }
+
+/* ========== FLOATING BANNER (bottom-right) ========== */
+.floating-banner {
+  position: fixed; bottom: 24px; right: 24px; z-index: 90;
+  background: var(--green); color: var(--white);
+  border-radius: 8px; padding: 16px 24px;
+  text-decoration: none; display: flex; align-items: center; gap: 14px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  transition: all 0.2s; max-width: 320px;
+}
+.floating-banner:hover { background: #2f5a3a; transform: translateY(-2px); box-shadow: 0 6px 28px rgba(0,0,0,0.25); }
+.floating-banner-icon { font-size: 28px; flex-shrink: 0; }
+.floating-banner-text { display: flex; flex-direction: column; gap: 2px; }
+.floating-banner-label { font-size: 11px; font-weight: 600; opacity: 0.8; letter-spacing: 0.5px; }
+.floating-banner-title { font-size: 15px; font-weight: 700; line-height: 1.4; }
+.floating-banner-arrow { font-size: 18px; flex-shrink: 0; opacity: 0.7; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .site-header { padding: 0 16px; height: 64px; }
+  .header-nav { display: none; }
+  .logo-img { height: 44px; }
+  .hero { padding: 110px 20px 60px; }
+  .hero h1 { font-size: 26px; }
+  .hero-sub { font-size: 15px; }
+  .hero-ctas { flex-direction: column; }
+  .section { padding: 60px 20px; }
+  .section-title { font-size: 24px; }
+  .pain-grid, .program-pillars, .ev-grid, .four-caps { grid-template-columns: 1fr; }
+  .aruaru-grid, .ws-grid, .testimonials-grid { grid-template-columns: 1fr; }
+  .cycle-visual { flex-direction: column; }
+  .cycle-step { border-radius: 8px!important; }
+  .cycle-step:not(:last-child)::after { display: none; }
+  .outcomes-grid { grid-template-columns: repeat(2, 1fr); }
+  .instructor-card { grid-template-columns: 1fr; }
+  .instructor-photo { width: 100%; height: 200px; }
+  .steps-timeline { grid-template-columns: 1fr; gap: 20px; }
+  .steps-timeline::before { display: none; }
+  .final-cta { padding: 60px 20px; }
+  .final-cta h2 { font-size: 22px; }
+  .final-cta-actions { flex-direction: column; align-items: center; }
+  .why-equation { flex-direction: column; gap: 12px; }
+  .floating-cta { display: none; }
+  .floating-banner { bottom: 12px; right: 12px; max-width: 280px; padding: 12px 16px; }
+  .floating-banner-title { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <img src="https://kenz-design.work/leadgl/wp-content/uploads/2026/04/logo-clear.png" alt="LeadGL Academy" class="logo-img">
+  <nav class="header-nav">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#" class="active">企業向けコース</a>
+    <a href="#">学校法人・教育機関向けコース</a>
+    <a href="#">海外ビジネス伴走支援</a>
+    <a href="#">News</a>
+    <a href="#">お問い合わせ</a>
+    <a href="#" class="header-cta-link">資料請求</a>
+  </nav>
+</header>
+
+<a href="#contact" class="floating-cta">資料請求はこちらから</a>
+
+<!-- FLOATING BANNER (bottom-right) -->
+<a href="#" class="floating-banner">
+  <span class="floating-banner-icon">&#9655;</span>
+  <span class="floating-banner-text">
+    <span class="floating-banner-label">FREE TRIAL</span>
+    <span class="floating-banner-title">無料体験セッションの<br>お申し込みはこちら</span>
+  </span>
+  <span class="floating-banner-arrow">&rarr;</span>
+</a>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Global Readiness Program</div>
+    <h1>海外ビジネスで<em>主導権を取る</em><br>人材を育てる。</h1>
+    <p class="hero-sub">英会話ができても、議論をリードし、交渉で主導権を握り、意思決定に影響を与えることはできません。必要なのは会話力ではなく、議論力と異文化での関係構築力です。</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">お問い合わせ &rarr;</a>
+      <a href="#contact" class="btn-secondary">資料をダウンロードする</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAIN POINTS ===== -->
+<section class="section pain-section">
+  <div class="section-inner">
+    <div class="section-label">Challenges</div>
+    <h2 class="section-title">こんな課題、御社にもありませんか？</h2>
+    <p class="section-desc">英語研修に投資しているのに、海外ビジネスの現場で成果が出ない。その原因は「英語力」ではありません。</p>
+
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-card-icon">&#127760;</div>
+        <div class="pain-card-label">グローバル本社との連携を強化したい企業様</div>
+        <h3>グローバルミーティングで発言できない。貢献度が低いとフィードバックされる</h3>
+        <ul>
+          <li>会議中に意見を言えず、「聞いているだけ」で終わってしまう</li>
+          <li>意思決定の場で存在感を示せず、影響力を発揮できない</li>
+          <li>ポテンシャルはあるのに、グローバルでの貢献度が伸びない</li>
+        </ul>
+      </div>
+      <div class="pain-card">
+        <div class="pain-card-icon">&#128200;</div>
+        <div class="pain-card-label">海外事業を拡大中の企業様</div>
+        <h3>英語研修に投資してきたのに、海外で成果を出せる人材が育たない</h3>
+        <ul>
+          <li>TOEIC対策・オンライン英会話に投資しても実務が変わらない</li>
+          <li>経営から「研修の投資対効果は？」と問われている</li>
+          <li>海外営業を強化したいが人材が追いつかない</li>
+        </ul>
+      </div>
+      <div class="pain-card">
+        <div class="pain-card-icon">&#129309;</div>
+        <div class="pain-card-label">海外拠点・取引先との関係を深めたい企業様</div>
+        <h3>海外拠点から「使えない人が来た」と言われている</h3>
+        <ul>
+          <li>海外仕入先との交渉で押し負ける</li>
+          <li>外国人部下のマネジメントに苦戦している</li>
+          <li>通訳越しでは信頼関係が築けない</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pain-bottom">
+      <p>問題は英語力ではなく、<em>議論を主導するリーダーシップ</em>です。<br>英会話ができても、英語に相応しい<em>行動</em>ができなければ成果にはつながりません。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ARUARU ===== -->
+<section class="section aruaru-section">
+  <div class="section-inner">
+    <div class="section-label">Common Situations</div>
+    <h2 class="section-title">こんな経験、ありませんか？</h2>
+    <p class="section-desc">グローバルビジネスの現場で多くの方が直面するリアルなシーンです。</p>
+    <div class="aruaru-grid">
+      <div class="aruaru-item">
+        <div class="aruaru-icon">&#128172;</div>
+        <div class="aruaru-text">ミーティング後に「こういうことでしたか？」とチャットで確認している<small>会議中に分かったつもりでも、実は理解できていなかった</small></div>
+      </div>
+      <div class="aruaru-item">
+        <div class="aruaru-icon">&#9200;</div>
+        <div class="aruaru-text">言いたいことがあったのに、もうトピックが次に移っていた<small>発言のタイミングを待っているうちにチャンスを逃す</small></div>
+      </div>
+      <div class="aruaru-item">
+        <div class="aruaru-icon">&#127864;</div>
+        <div class="aruaru-text">立食パーティーで話の輪に入れない<small>「What do you think? You've been quiet.」と言われて言葉に詰まる</small></div>
+      </div>
+      <div class="aruaru-item">
+        <div class="aruaru-icon">&#128203;</div>
+        <div class="aruaru-text">TOEICは900点台。でもグローバルミーティングで主導権を握れない<small>スコアと実務力のギャップに悩んでいる</small></div>
+      </div>
+      <div class="aruaru-item">
+        <div class="aruaru-icon">&#128101;</div>
+        <div class="aruaru-text">ミーティングの場で意思決定のスピードが遅く、「付き合うのが面倒」と思われる<small>社内確認を挟むうちに議論の主導権を失ってしまう</small></div>
+      </div>
+      <div class="aruaru-item">
+        <div class="aruaru-icon">&#129302;</div>
+        <div class="aruaru-text">海外取引はAI翻訳メールばかり。電話でのネゴシエーションは心許ない<small>リアルタイムの対話力が求められる場面で力を発揮できない</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY ===== -->
+<section class="section why-section">
+  <div class="section-inner">
+    <div class="section-label">Why LeadGL</div>
+    <h2 class="section-title">なぜ英会話では<br>海外ビジネスの成果につながらないのか</h2>
+    <p class="section-desc">英会話ができても、英語に相応しい行動ができなければ、交渉やリーダーシップの結果にはつながりません。必要なのは「行動変容」です。</p>
+
+    <div class="why-equation">
+      <div class="eq-box wrong">
+        <div class="eq-label">従来の英語研修の目標</div>
+        <div class="eq-value">会話力（Fluency）</div>
+      </div>
+      <div class="eq-symbol">&ne;</div>
+      <div class="eq-box right">
+        <div class="eq-label">海外ビジネスで必要な力</div>
+        <div class="eq-value">議論力 + 関係構築力</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 24px; text-align: center;">海外ビジネスで主導権を取るための4つの能力</h3>
+    <div class="four-caps">
+      <div class="cap-card">
+        <div class="cap-icon">&#128483;&#65039;</div>
+        <div class="cap-num">01</div>
+        <h4>議論をリードする</h4>
+        <p>発言のタイミングを待たず、すぐに質問し、明確な論理構造で主張する</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">&#9878;&#65039;</div>
+        <div class="cap-num">02</div>
+        <h4>交渉を主導する</h4>
+        <p>建設的に反論し、誠意を伝え、影響力を発揮して優位に立つ</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">&#127919;</div>
+        <div class="cap-num">03</div>
+        <h4>意思決定に影響を与える</h4>
+        <p>ロジカルに構造化された主張で、グローバルな意思決定の場をリードする</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">&#127759;</div>
+        <div class="cap-num">04</div>
+        <h4>異文化で関係を構築する</h4>
+        <p>文化の違いを乗り越え、自己開示と好奇心で信頼関係を築く</p>
+      </div>
+    </div>
+
+    <table class="comparison-table">
+      <thead><tr><th></th><th>従来の英語研修</th><th>LeadGL</th></tr></thead>
+      <tbody>
+        <tr><td>ゴール</td><td>英語力の向上（スコア・流暢さ）</td><td>英語で仕事の成果を出す（行動変容）</td></tr>
+        <tr><td>アプローチ</td><td>語彙・文法・発音の強化</td><td>今のボキャブラリで議論・交渉・リーダーシップを実践</td></tr>
+        <tr><td>身につくこと</td><td>会話力（Fluency）</td><td>議論力 + 関係構築力 + リーダーシップ</td></tr>
+        <tr><td>教材</td><td>テキスト・模擬会話</td><td>その会社・業界に応じたケーススタディ・ロールプレイ</td></tr>
+        <tr><td>講師</td><td>語学教師・ネイティブスピーカー</td><td>外資3社33年のグローバルリーダー経験者</td></tr>
+        <tr><td>実務との接続</td><td><span class="cross">&#x2717;</span> 研修と実務が分離</td><td><span class="check">&#x2713;</span> 実務に直結したサイクル型</td></tr>
+        <tr><td>非言語コミュニケーション</td><td><span class="cross">&#x2717;</span> 対象外</td><td><span class="check">&#x2713;</span> 英語と日本語では非言語も異なることを訓練</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== PROGRAM CONTENT ===== -->
+<section class="section program-section">
+  <div class="section-inner">
+    <div class="section-label">Program</div>
+    <h2 class="section-title">プログラムで身につく3つの力</h2>
+    <p class="section-desc">言語・文化・リーダーシップを一体化した実践プログラムで、グローバルビジネスで成果を出す力を育てます。ご状況に応じてカスタマイズいたします。</p>
+
+    <div style="text-align: center; margin-bottom: 40px;">
+      <img src="https://kenz-design.work/leadgl/wp-content/uploads/2026/04/Global_readiness_JP-scaled.png" alt="Global Readiness Program 全体像" style="max-width: 640px; width: 100%; border-radius: 8px; box-shadow: 0 4px 24px rgba(16,32,135,0.08);">
+    </div>
+
+    <div class="program-pillars">
+      <div class="pillar-card">
+        <div class="pillar-icon">&#128483;&#65039;</div>
+        <div class="pillar-en">Communication &amp; Influence</div>
+        <h3>英語で発言し、影響力を発揮する</h3>
+        <p>英語での会議・交渉において、論理的かつ説得力のある発言ができるようになります。</p>
+        <ul class="pillar-outcomes">
+          <li>リーダーに必要な言語スキルとマインドセット</li>
+          <li>権限に頼らず共感と構造化された対話で周囲を動かす</li>
+          <li>組織内での影響力の発揮方法</li>
+        </ul>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">&#127759;</div>
+        <div class="pillar-en">Intercultural Leadership</div>
+        <h3>異文化間で信頼を築くリーダーシップ</h3>
+        <p>文化的自己認識を高め、異文化環境に応じた意思決定・コミュニケーションを実践します。</p>
+        <ul class="pillar-outcomes">
+          <li>自文化の認識と異文化理解</li>
+          <li>文化に応じたリーダーシップスタイルの使い分け</li>
+          <li>多文化チームの心理的安全性と信頼関係の構築</li>
+        </ul>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">&#11088;</div>
+        <div class="pillar-en">Authentic Leadership</div>
+        <h3>自分の価値観と組織のミッションを融合</h3>
+        <p>自らの価値観・リーダーシップの軸を明確にし、組織の使命と整合させて行動します。</p>
+        <ul class="pillar-outcomes">
+          <li>エネルギー源と抵抗要因の発見</li>
+          <li>360度フィードバック分析</li>
+          <li>真摯さと共感で他者を導くリーダーへの成長</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="extra-skills">
+      <h4>その他、身につけられるスキル</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">ディベート &amp; ネゴシエーション</span>
+        <span class="skill-tag">ファシリテーションによるリーダーシップ</span>
+        <span class="skill-tag">プレゼンテーション &amp; 質疑応答力</span>
+        <span class="skill-tag">影響力マスター</span>
+        <span class="skill-tag">コーチング</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORKSHOP DETAIL ===== -->
+<section class="section workshop-section">
+  <div class="section-inner">
+    <div class="section-label">Workshop</div>
+    <h2 class="section-title">ワークショップの内容例</h2>
+    <p class="section-desc">段階的にスキルを積み上げ、最終回にはリーダーシップ・プレゼンテーションを行います。</p>
+
+    <div class="ws-grid">
+      <div class="ws-card">
+        <div class="ws-card-header">
+          <span class="ws-card-num">STEP 1</span>
+          <span class="ws-card-title">グローバルコミュニケーション概論</span>
+        </div>
+        <ul>
+          <li>第二言語習得の理論と実践</li>
+          <li>世界の文化の違い</li>
+          <li>フィードバックのフレームワーク</li>
+          <li>影響力の言語フレームワーク</li>
+          <li>説得の原則</li>
+        </ul>
+      </div>
+      <div class="ws-card">
+        <div class="ws-card-header">
+          <span class="ws-card-num">STEP 2</span>
+          <span class="ws-card-title">少人数での実践トレーニング</span>
+        </div>
+        <ul>
+          <li>Jump-inなどの徹底的な発話練習</li>
+          <li>Step 1で学んだフレームワークの反復練習</li>
+          <li>ケーススタディでのリーダーシップ・ロールプレイ</li>
+        </ul>
+      </div>
+      <div class="ws-card">
+        <div class="ws-card-header">
+          <span class="ws-card-num">STEP 3</span>
+          <span class="ws-card-title">ケーススタディ &amp; 異文化リーダーシップ</span>
+        </div>
+        <ul>
+          <li>影響力スタイル（Persuading, Asserting, Bridging, Attracting）</li>
+          <li>即興ディスカッション - ディベート &amp; ネゴシエーション</li>
+          <li>グローバルチームのリーディング</li>
+          <li>グローバルへの影響力発揮とプロジェクト始動</li>
+        </ul>
+      </div>
+      <div class="ws-card">
+        <div class="ws-card-header">
+          <span class="ws-card-num">STEP 4</span>
+          <span class="ws-card-title">リーダーシップ・プレゼンテーション</span>
+        </div>
+        <ul>
+          <li>自らの成長と決意を伝えるスピーチ</li>
+          <li>Q&A、フィードバック、ディスカッション</li>
+          <li>自分自身を再発見し、自信を持つ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CYCLE ===== -->
+<section class="section cycle-section">
+  <div class="section-inner">
+    <div class="section-label">Learning Cycle</div>
+    <h2 class="section-title">ワークショップ &rarr; 実務で実践 &rarr; 振り返り<br>このサイクルを繰り返すことで行動が変わる</h2>
+    <p class="section-desc">ワークショップで学んだスキルを実際の仕事で使い、1on1コーチングで振り返る。そしてまた次のワークショップへ。この繰り返しが、言語と行動を定着させます。</p>
+
+    <div class="cycle-visual">
+      <div class="cycle-step">
+        <div class="cycle-icon">&#128218;</div>
+        <div class="cycle-num">01</div>
+        <h3>ワークショップ</h3>
+        <p>ビジネスケーススタディ、ロールプレイ、ディベート。受講者同士の協働で実践力を鍛える。</p>
+      </div>
+      <div class="cycle-step">
+        <div class="cycle-icon">&#128188;</div>
+        <div class="cycle-num">02</div>
+        <h3>実際の仕事で使う</h3>
+        <p>学んだスキルを実際の会議・商談・交渉で使う。上手くいかなくてもOK。気づきが次の成長につながる。</p>
+      </div>
+      <div class="cycle-step">
+        <div class="cycle-icon">&#128101;</div>
+        <div class="cycle-num">03</div>
+        <h3>1on1コーチングで振り返り</h3>
+        <p>実務で感じた課題を振り返り、次の会議準備、主張の整理、改善アクションを一緒に考える。全て英語で。</p>
+      </div>
+    </div>
+
+    <div class="cycle-repeat">
+      このサイクルを繰り返すことで、<em>言語と行動・思考パターンとして定着</em>し、組織の長期的な資産になります。
+    </div>
+  </div>
+</section>
+
+<!-- ===== EVIDENCE ===== -->
+<section class="section evidence-section">
+  <div class="section-inner">
+    <div class="section-label">Evidence-Based</div>
+    <h2 class="section-title">科学的根拠に基づくアプローチ</h2>
+    <p class="section-desc">LeadGLメソッドは、言語習得研究と行動科学のエビデンスに基づいて設計されています。</p>
+
+    <div class="ev-grid">
+      <div class="ev-card">
+        <div class="ev-icon">&#128218;</div>
+        <h4>Input Processing Theory <sup style="font-size:10px; opacity:0.6;">[4][5][6]</sup></h4>
+        <p>意味理解を目的に言語を使うことで、習得が進む。文法ではなく「意味を伝える」ことにフォーカス。</p>
+      </div>
+      <div class="ev-card">
+        <div class="ev-icon">&#128172;</div>
+        <h4>Output Hypothesis <sup style="font-size:10px; opacity:0.6;">[7][8]</sup></h4>
+        <p>「話す・書く」アウトプットにより言語構造への気づきが生まれ、定着が加速する。</p>
+      </div>
+      <div class="ev-card">
+        <div class="ev-icon">&#127942;</div>
+        <h4>Deliberate Practice <sup style="font-size:10px; opacity:0.6;">[9]</sup></h4>
+        <p>目的を持ち、フィードバックを伴う練習によってスキルが向上する。</p>
+      </div>
+    </div>
+
+    <div class="ev-bottom">
+      <p>「勉強した英語は忘れる。<strong>使って身につけた英語は残る。</strong>」<br>言語と行動・思考パターンとして定着し、<strong>組織への波及効果</strong>を持つ長期的な資産になります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MID CTA ===== -->
+<section class="mid-cta">
+  <h2>まずは御社に合ったプログラムをご提案します</h2>
+  <p>貴社の課題やご状況に合わせて、最適なプログラムをカスタマイズいたします。お気軽にご相談ください。</p>
+  <a href="#contact" class="btn-primary">お問い合わせ &rarr;</a>
+</section>
+
+<!-- ===== EXPECTED OUTCOMES ===== -->
+<section class="section outcomes-section">
+  <div class="section-inner">
+    <div class="section-label">Outcomes</div>
+    <h2 class="section-title">プログラム後に期待される効果</h2>
+    <p class="section-desc">プログラム受講者の行動が変わり、それがビジネス成果に直結します。</p>
+
+    <div class="outcomes-grid">
+      <div class="outcome-item">
+        <div class="outcome-icon">&#128227;</div>
+        <h4>議論の早い段階で<br>発言できる</h4>
+        <p>Speak up early in discussions</p>
+      </div>
+      <div class="outcome-item">
+        <div class="outcome-icon">&#10067;</div>
+        <h4>その場ですぐに<br>質問できる</h4>
+        <p>Ask questions immediately</p>
+      </div>
+      <div class="outcome-item">
+        <div class="outcome-icon">&#127919;</div>
+        <h4>意思決定に影響する<br>意見を明確に述べる</h4>
+        <p>Express opinions impacting decisions</p>
+      </div>
+      <div class="outcome-item">
+        <div class="outcome-icon">&#128081;</div>
+        <h4>短い議論を<br>リードできる</h4>
+        <p>Lead short discussions</p>
+      </div>
+    </div>
+
+    <div class="investment-box">
+      <h3>英語研修は「コスト」。LeadGLは「利益に直結する戦略的投資」。</h3>
+      <p class="investment-sub">行動が変われば、ビジネスの結果が変わります。LeadGLの効果は、受講者個人に留まらず、組織の収益に直結します。</p>
+      <div class="impact-grid">
+        <div class="impact-item">
+          <div class="impact-icon">&#128222;</div>
+          <h4>電話でフォローアップできず、失注していた案件を取れるようになる</h4>
+          <p>メールやAI翻訳頼みだった海外顧客対応が、電話一本で関係を前に進められるように。スピードが受注を決める場面で差がつきます。</p>
+        </div>
+        <div class="impact-item">
+          <div class="impact-icon">&#128200;</div>
+          <h4>海外顧客との接触数・商談数が増える</h4>
+          <p>英語での電話・オンライン会議のハードルが下がり、営業活動の量が増加。接触頻度が上がれば、商談化率も自然と上がります。</p>
+        </div>
+        <div class="impact-item">
+          <div class="impact-icon">&#128181;</div>
+          <h4>価格交渉で押し負けなくなる</h4>
+          <p>自社の価値を論理的に主張し、安易な値引きを回避。1件あたりの利益率が改善し、売上の質が変わります。</p>
+        </div>
+        <div class="impact-item">
+          <div class="impact-icon">&#9889;</div>
+          <h4>意思決定のスピードが上がり、機会損失が減る</h4>
+          <p>その場で判断・回答できるようになり、「持ち帰り→社内確認→回答」の間に競合に取られるリスクが減少します。</p>
+        </div>
+        <div class="impact-item">
+          <div class="impact-icon">&#129309;</div>
+          <h4>海外拠点・パートナーとの信頼関係が深まる</h4>
+          <p>通訳越しでは築けなかった信頼関係を直接構築。情報共有の質と速度が上がり、協業の成果が最大化されます。</p>
+        </div>
+        <div class="impact-item">
+          <div class="impact-icon">&#128101;</div>
+          <h4>海外赴任者が早期に戦力化する</h4>
+          <p>赴任後「何もできない期間」が短縮。現地チームとの関係構築が早まり、赴任コストに見合う成果を出せるようになります。</p>
+        </div>
+      </div>
+      <div class="impact-bottom">
+        <strong>一人の行動変容が、チーム全体に波及し、組織の競争力になります。</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="section pricing-section">
+  <div class="section-inner">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">料金プラン</h2>
+
+    <div class="pricing-card">
+      <h3>ご状況に応じてカスタマイズいたします</h3>
+      <p>対象人数・期間・内容・実施形態などに応じて、最適なプランをご提案します。<br>基本プラン・業界専用プラン・貴社専用プレミアムプランをご用意しています。</p>
+      <div class="note">まずはお気軽にご相談ください。御社に伺ってご説明いたします。</div>
+      <a href="#contact" class="btn-primary">お問い合わせ &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section testimonials-section">
+  <div class="section-inner">
+    <div class="section-label">Voice</div>
+    <h2 class="section-title">受講者の声</h2>
+
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="testimonial-quote">泳ぎを学ぶために足のつかないプールで練習をするイメージ。辞書を引かずに今ある言葉でなんとかコミュニケーションしようとする姿勢が身につき、スムーズに英語が出てくるようになりました。</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">M</div>
+          <div><div class="testimonial-name">Miyukiさん</div><div class="testimonial-role">英語MBA在学中</div></div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-quote">TOEIC対策でも、ネイティブによる難しいMBAコースでもない。日本人の弱点を理解してグローバルビジネスでインパクトを出すための「スキマ」を埋めるプログラム。</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">K</div>
+          <div><div class="testimonial-name">日系家電メーカー</div><div class="testimonial-role">マネージャー職 / 40代女性</div></div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-quote">異文化の人たちをシミュレーションしたロールプレイングのレッスンが学びになりました。自分の考えを明確に伝えるための練習を通して精神的に強くなったと思います。</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">F</div>
+          <div><div class="testimonial-name">Fuyukoさん</div><div class="testimonial-role">カスタムプラン受講</div></div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-quote">説得力をもって自分の主張を分かりやすく伝えるために何に気を付けるべきかを知れたこと。ディスカッションの質が変わりました。</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">T</div>
+          <div><div class="testimonial-name">外資系化学製品メーカー</div><div class="testimonial-role">営業 / 40代男性</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CASE STUDIES ===== -->
+<section class="section cases-section">
+  <div class="section-inner">
+    <div class="section-label">Case Studies</div>
+    <h2 class="section-title">導入企業の事例</h2>
+    <p class="section-desc">業種・課題の異なる企業様での導入事例をご紹介します。</p>
+
+    <div class="case-card">
+      <div class="case-header">
+        <span class="case-industry foreign">外資系企業</span>
+        <div>
+          <div class="case-company">外資系化学メーカー A社</div>
+          <div class="case-meta">日本法人 約200名 / 対象：営業・技術マネージャー層</div>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-before">
+          <div class="case-label">Before</div>
+          <p>グローバルミーティングで日本チームの発言が少なく、HQから「日本の意見が見えない」と指摘されていた。英語力はあるが、議論に入るタイミングが掴めない状態。</p>
+        </div>
+        <div class="case-arrow">&rarr;</div>
+        <div class="case-after">
+          <div class="case-label">After</div>
+          <p>会議の冒頭から発言できるメンバーが増加。HQとの定例会議で日本発の提案が採用されるケースが生まれ、チーム全体の存在感が向上。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-header">
+        <span class="case-industry domestic">日系企業</span>
+        <div>
+          <div class="case-company">日系中堅メーカー B社</div>
+          <div class="case-meta">従業員 約500名 / 対象：海外営業部門</div>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-before">
+          <div class="case-label">Before</div>
+          <p>TOEIC対策やオンライン英会話に年間数百万円を投資。スコアは上がったが、海外顧客との商談で押し負ける状況が変わらなかった。</p>
+        </div>
+        <div class="case-arrow">&rarr;</div>
+        <div class="case-after">
+          <div class="case-label">After</div>
+          <p>商談の場で自社のポジションを明確に主張できるように。海外顧客から「日本チームの対応が変わった」とフィードバックを受け、失注率が改善。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-header">
+        <span class="case-industry large">大手企業</span>
+        <div>
+          <div class="case-company">日系大手素材メーカー C社</div>
+          <div class="case-meta">事業部単位で導入 / 対象：海外拠点マネージャー候補</div>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-before">
+          <div class="case-label">Before</div>
+          <p>海外赴任者を「現地で揉まれて育て」方式で送り出していたが、赴任先から「コミュニケーションが取れない」と報告が上がっていた。</p>
+        </div>
+        <div class="case-arrow">&rarr;</div>
+        <div class="case-after">
+          <div class="case-label">After</div>
+          <p>赴任前プログラムとして導入。異文化環境でのリーダーシップスタイルを事前に習得し、赴任後の立ち上がりが大幅に早くなった。</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== INSTRUCTOR ===== -->
+<section class="section instructor-section">
+  <div class="section-inner">
+    <div class="section-label">Instructor</div>
+    <h2 class="section-title">講師紹介</h2>
+    <div class="instructor-card">
+      <div class="instructor-photo"><img src="images/iwata_profile.jpg" alt="岩田 俊之"></div>
+      <div class="instructor-info">
+        <h3>代表取締役 / チーフ・ファシリテーター</h3>
+        <h2>岩田 俊之</h2>
+        <div class="name-en">Toshiyuki Iwata</div>
+        <p>P&G、住友ダウ、BASFの外資系3社で33年間、グローバルリーダーシップを実践。シンガポール国立大学（NUS）での講義経験を持ち、グロービスMBA（英語）修了。</p>
+        <p>「教室の先生」ではなく、グローバルビジネスの最前線で33年間戦い続けてきた実務家。自らも英語が大嫌いだった原体験から、「通じる」と「英語で仕事ができる」は全く別物であることを身をもって理解しています。</p>
+        <div class="instructor-badges">
+          <span class="badge">P&G 23年</span>
+          <span class="badge">住友ダウ 7年</span>
+          <span class="badge">BASF 3.5年</span>
+          <span class="badge">NUS招聘講師</span>
+          <span class="badge">グロービスMBA（英語）</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STEPS ===== -->
+<section class="section steps-section">
+  <div class="section-inner">
+    <div class="section-label">Flow</div>
+    <h2 class="section-title">導入ステップ</h2>
+    <p class="section-desc">パイロット導入から始めることをお勧めしています。</p>
+    <div class="steps-timeline">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-icon">&#128196;</div>
+        <h3>ヒアリング</h3>
+        <p>対象人材・海外案件・期待成果を整理します。</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-icon">&#9999;&#65039;</div>
+        <h3>カスタム設計</h3>
+        <p>貴社の課題に最適化したプログラムを設計します。</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-icon">&#128640;</div>
+        <h3>パイロット実施</h3>
+        <p>選抜メンバーで実施。行動変容を可視化します。</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-icon">&#127968;</div>
+        <h3>本導入・展開</h3>
+        <p>成果を基に対象を拡大し、組織の資産にします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta" id="contact">
+  <div class="final-cta-inner">
+    <h2>海外ビジネスで主導権を取る<br>人材育成の第一歩を</h2>
+    <p>貴社の課題やご状況に合わせて、最適なプログラムをご提案します。<br>まずはお気軽にお問い合わせください。</p>
+    <div class="final-cta-actions">
+      <a href="#" class="btn-primary">お問い合わせ &rarr;</a>
+      <a href="#" class="btn-secondary">資料をダウンロードする</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <img src="https://kenz-design.work/leadgl/wp-content/uploads/2026/04/logo-clear.png" alt="LeadGL Academy" class="footer-logo-img">
+    <div class="footer-links">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">企業向けコース</a>
+      <a href="#">学校法人・教育機関向けコース</a>
+      <a href="#">海外ビジネス伴走支援</a>
+      <a href="#">News</a>
+      <a href="#">お問い合わせ</a>
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">特定商取引法に基づく表記</a>
+    </div>
+  </div>
+  <div class="footer-copy">&copy; 株式会社LeadGL. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
